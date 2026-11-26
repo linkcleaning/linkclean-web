@@ -53,7 +53,7 @@ const FACTS = [
   '사업장: 서귀포점 서귀포시 서호호근로 86-6 / 제주시점 제주시 도령북길 2-3 제일상가 2층',
   '특징: 청소관리사 1급 대표 직접 시공, 품질을 위해 하루 2팀만 운영, 청소 전·후 사진 리포트 확인 후 잔금 결제, 사전 협의 없는 당일 추가금 없음, 미흡한 부분 무상 보완',
   '견적: 평수·오염도에 따른 현장 실측·사진 기반 맞춤 견적, 필요 시 무료 방문 견적',
-  '연락처: 064-763-4545 (연중무휴 08:30~20:00) · 카카오톡 채널 상담 · 홈페이지 www.linkclean.co.kr 에서 날짜 예약',
+  '연락처: 064-763-4545 (연중무휴 08:30~20:00) · 카카오톡 채널 상담 · 홈페이지 www.linkclean.co.kr 에서 무료 상담 신청',
 ];
 
 // 홈: 사실 요약 + 자주 묻는 질문 본문
@@ -149,7 +149,7 @@ function render(page) {
       <div id="seo-content" style="max-width:860px;margin:0 auto;padding:24px 16px;font-family:sans-serif;color:#0A1D37">
         <h1>${esc(page.h1)}</h1>
         ${page.body.map((t) => `<p>${esc(t)}</p>`).join('\n        ')}
-        <p><a href="/reservation/">청소 날짜 예약하기</a> · <a href="tel:064-763-4545">전화 064-763-4545</a></p>
+        <p><a href="/reservation/">무료 상담·견적 받기</a> · <a href="tel:064-763-4545">전화 064-763-4545</a></p>
         <nav aria-label="링크클린 페이지"><ul>${page.view === 'home' ? nav : `<li><a href="/">링크클린 홈</a></li>${nav}`}</ul></nav>
       </div>`;
   html = html.replace('<div id="root"></div>', `<div id="root">${content}\n    </div>`);

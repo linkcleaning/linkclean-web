@@ -60,13 +60,13 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(
 </style>
 </head>
 <body>
-<header><div class="bar"><a href="/"><img src="/logo.png" alt="" />링크클린</a><a class="cta" href="/reservation/">청소 날짜 예약</a></div></header>
+<header><div class="bar"><a href="/"><img src="/logo.png" alt="" />링크클린</a><a class="cta" href="/reservation/">무료 상담</a></div></header>
 <main>
 ${body}
 <div class="box">
   <b>제주 입주청소·이사청소 링크클린</b><br />
   2016년 설립 · 대표 청소 경력 12년 · 청소관리사 1급 대표 직접 시공<br />
-  ☎ <a href="tel:064-763-4545">064-763-4545</a> (연중무휴 08:30~20:00) · <a href="/reservation/">홈페이지에서 날짜 예약</a> · <a href="/qna/">비용·예약 Q&amp;A</a>
+  ☎ <a href="tel:064-763-4545">064-763-4545</a> (연중무휴 08:30~20:00) · <a href="/reservation/">홈페이지에서 무료 상담 신청</a> · <a href="/qna/">비용·예약 Q&amp;A</a>
 </div>
 </main>
 <footer>링크클린 · 서귀포점 서귀포시 서호호근로 86-6 · 제주시점 제주시 도령북길 2-3 제일상가 2층 · 064-763-4545</footer>
