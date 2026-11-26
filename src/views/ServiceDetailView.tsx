@@ -89,7 +89,7 @@ export const ServiceDetailView: React.FC = () => {
                   className="px-6 py-3 rounded-xl border border-slate-600 hover:bg-slate-800 text-slate-200 font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer"
                 >
                   <Calendar className="w-4 h-4" />
-                  날짜 먼저 예약하기
+                  무료 상담·견적 받기
                 </button>
                 <span className="w-full text-[11px] sm:text-xs text-slate-400">연중무휴 08:30~20:00 · 제주 전 지역</span>
               </>
@@ -99,7 +99,7 @@ export const ServiceDetailView: React.FC = () => {
                 className="px-6 py-3 rounded-xl bg-[#38BDF8] hover:bg-[#0EA5E9] text-white font-bold text-xs sm:text-sm shadow-sm transition-all flex items-center gap-2 cursor-pointer"
               >
                 <Calendar className="w-4 h-4 text-white" />
-                이 서비스 청소 예약하기
+                이 서비스 무료 상담 받기
               </button>
             )}
           </div>
@@ -274,7 +274,7 @@ export const ServiceDetailView: React.FC = () => {
           <h3 className="text-xl sm:text-3xl font-extrabold tracking-tight break-keep">
             {service.callFirst
               ? '전화 한 통이면 현장 확인부터 함께하겠습니다.'
-              : `${service.name}, 지금 청소 날짜를 먼저 예약하세요.`}
+              : `${service.name}, 금액은 무료 상담으로 먼저 확인하세요.`}
           </h3>
           <p className="text-slate-300 text-xs sm:text-sm max-w-lg mx-auto break-keep">
             {service.callFirst
@@ -299,7 +299,7 @@ export const ServiceDetailView: React.FC = () => {
               id="service-detail-final-cta-btn"
             >
               <Calendar className="w-4 h-4 text-white" />
-              청소 예약하기
+              무료 상담 신청하기
             </button>
           </div>
         </div>

@@ -390,7 +390,7 @@ export const EventView: React.FC = () => {
               className="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl bg-[#38BDF8] hover:bg-[#0284C7] text-white font-bold text-xs transition-colors shadow-sm cursor-pointer text-center flex items-center justify-center gap-1.5"
             >
               <Calendar className="w-3.5 h-3.5" />
-              청소 예약하기
+              무료 상담 신청하기
             </button>
           </div>
         </div>

@@ -141,7 +141,7 @@ export const SonEopNeunNalCalendar: React.FC<SonEopNeunNalCalendarProps> = ({
             </h3>
             <p className="mt-1.5 text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
               이사·입주 수요가 가장 집중되는 <strong className="text-amber-300 font-bold">손없는 날(음력 9·0 끝자리)</strong>을 확인하고,
-              당일 차질 없는 시공을 위해 <strong>2~3주 전 청소 날짜</strong>를 먼저 예약해두세요.
+              당일 차질 없는 시공을 위해 <strong>2~3주 전</strong>에 미리 상담해 두세요.
             </p>
           </div>
 
@@ -422,7 +422,7 @@ export const SonEopNeunNalCalendar: React.FC<SonEopNeunNalCalendarProps> = ({
               onClick={() => handleBookDate(selectedDay.dateString)}
               className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#0A1D37] hover:bg-[#02b350] text-white text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer shrink-0"
             >
-              <span>이 날짜로 청소 예약</span>
+              <span>이 날짜로 상담 신청</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -464,7 +464,7 @@ export const SonEopNeunNalCalendar: React.FC<SonEopNeunNalCalendarProps> = ({
               className="px-6 py-3 rounded-xl bg-[#38BDF8] hover:bg-sky-500 text-white font-extrabold text-xs transition-all shadow-sm inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
             >
               <CalendarIcon className="w-4 h-4" />
-              <span>청소 날짜 예약하기</span>
+              <span>무료 상담·견적 받기</span>
             </button>
           </div>
         </div>

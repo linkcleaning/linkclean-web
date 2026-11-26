@@ -1,5 +1,5 @@
 /**
- * 링크클린 청소 예약 진행 순서 + 하루 2팀 운영 일정표
+ * 링크클린 상담·예약 진행 순서 + 하루 2팀 운영 일정표
  *
  * ▸ 진행 순서를 바꾸려면 BOOKING_STEPS만 고치면 사이트 전체(첫 화면·예약 화면·링크클린은 다르다)에 같이 바뀝니다.
  * ▸ 달력의 예약 현황: 하루 TEAMS_PER_DAY팀 운영. BUSY_UNTIL 날짜까지는 기존 예약 일정이
@@ -27,21 +27,21 @@ export interface BookingStep {
 export const BOOKING_STEPS: BookingStep[] = [
   {
     no: 1,
-    title: '청소 날짜 예약',
-    short: '날짜 예약',
-    desc: '달력에서 원하는 청소 날짜를 먼저 잡아주세요. 하루 2팀만 운영해 날짜가 빨리 찹니다.',
+    title: '무료 상담 신청',
+    short: '상담 신청',
+    desc: '청소 종류·평수·희망 날짜만 남겨 주세요. 1분이면 끝나고, 신청만으로는 비용이 들지 않아요.',
   },
   {
     no: 2,
-    title: '링크클린 확인 전화',
-    short: '확인 전화',
+    title: '전화 상담',
+    short: '전화 상담',
     desc: '담당자가 직접 전화드려 평수·오염 상태·요청사항을 확인하고 예상 금액을 안내합니다.',
   },
   {
     no: 3,
     title: '방문 견적 (필요할 때만)',
     short: '방문 견적',
-    desc: '사진·통화만으로 판단이 어려운 현장은 무료로 방문해 정확히 실측합니다.',
+    desc: '통화만으로 판단이 어려운 현장은 무료로 방문해 정확히 실측합니다.',
     optional: true,
   },
   {
@@ -59,7 +59,7 @@ export const BOOKING_STEPS: BookingStep[] = [
 ];
 
 /** 한 줄 요약 (문자·작은 안내문용) */
-export const BOOKING_FLOW_TEXT = '청소 날짜 예약 → 확인 전화 → (필요시) 방문 견적 → 계약금으로 확정 → 청소';
+export const BOOKING_FLOW_TEXT = '무료 상담 신청 → 전화 상담 → (필요시) 방문 견적 → 금액 합의·계약금으로 날짜 확정 → 청소';
 
 // 날짜 문자열로 항상 같은 난수를 만드는 시드 난수
 const seeded = (text: string) => {

@@ -69,7 +69,7 @@ export const QnaView: React.FC = () => {
           }}
           className="w-full py-3 rounded-xl border border-slate-200 bg-white text-sm font-bold text-[#0A1D37] cursor-pointer"
         >
-          청소 날짜 먼저 예약하기
+          무료 상담·견적 받기
         </button>
       </div>
     </div>

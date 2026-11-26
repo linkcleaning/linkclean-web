@@ -190,7 +190,7 @@ export const AboutView: React.FC = () => {
             id="about-reserve-btn"
           >
             <Calendar className="w-4 h-4" />
-            청소 예약하기
+            무료 상담 신청하기
           </button>
         </div>
       </div>

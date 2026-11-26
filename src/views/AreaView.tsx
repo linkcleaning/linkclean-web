@@ -42,7 +42,7 @@ export const AreaView: React.FC = () => {
             onClick={() => setCurrentView('reservation')}
             className="inline-flex items-center justify-center gap-2 bg-[#38BDF8] text-[#0A1D37] font-black px-6 py-3.5 rounded-xl cursor-pointer"
           >
-            <Calendar className="w-4 h-4" /> 청소 날짜 예약하기
+            <Calendar className="w-4 h-4" /> 무료 상담·견적 받기
           </button>
           <a
             href="tel:064-763-4545"

@@ -55,7 +55,7 @@ export const MobileBottomBar: React.FC = () => {
           id="mobile-fixed-reserve-btn"
         >
           <CalendarCheck className="w-3.5 h-3.5 text-white shrink-0" />
-          <span className="truncate">청소 예약</span>
+          <span className="truncate">무료 상담</span>
         </button>
 
         {/* 카카오톡 문의 (아이콘) */}

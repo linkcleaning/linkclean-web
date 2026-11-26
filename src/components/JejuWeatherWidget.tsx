@@ -479,7 +479,7 @@ export const JejuWeatherWidget: React.FC<JejuWeatherWidgetProps> = ({ className 
                 className="w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white font-bold text-xs shadow-sm transition-colors cursor-pointer flex items-center justify-center gap-1.5"
               >
                 <Calendar className="w-4 h-4" />
-                날씨 좋은 날로 청소 예약하기
+                날씨 좋은 날로 상담 신청하기
               </button>
             </div>
           </div>

@@ -186,7 +186,7 @@ export const HomeView: React.FC = () => {
                   id="mobile-hero-reserve-btn"
                 >
                   <Calendar className="w-3.5 h-3.5 text-[#0A1D37]" />
-                  <span>청소 예약</span>
+                  <span>무료 상담</span>
                 </button>
               </div>
 
@@ -312,7 +312,7 @@ export const HomeView: React.FC = () => {
                   className="bg-[#38BDF8] hover:bg-[#0EA5E9] text-[#0A1D37] px-5 py-3 rounded-2xl font-black text-xs sm:text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer active:scale-95"
                 >
                   <Calendar className="w-4 h-4 text-[#0A1D37]" />
-                  <span>청소 예약</span>
+                  <span>무료 상담</span>
                 </button>
               </div>
             </div>
@@ -611,7 +611,7 @@ export const HomeView: React.FC = () => {
                   className="px-3 sm:px-2 py-1.5 rounded-lg text-[11px] font-bold text-white bg-[#38BDF8] hover:bg-[#0EA5E9] transition-colors cursor-pointer flex items-center gap-1 shadow-xs"
                 >
                   <Calendar className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
-                  청소 예약
+                  무료 상담
                 </button>
               </div>
             </div>

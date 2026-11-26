@@ -656,7 +656,7 @@ export const CleaningTipsBoard: React.FC = () => {
                 className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#38BDF8] hover:bg-[#0EA5E9] text-[#0A1D37] font-extrabold text-xs shadow-md transition-colors cursor-pointer shrink-0 flex items-center justify-center gap-1.5"
               >
                 <Calendar className="w-4 h-4" />
-                <span>{activeModalPost.promoActionText || '청소 예약하기'}</span>
+                <span>{activeModalPost.promoActionText || '무료 상담 신청하기'}</span>
               </button>
             </div>
           </div>

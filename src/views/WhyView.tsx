@@ -168,7 +168,7 @@ export const WhyView: React.FC = () => {
             {
               num: '04',
               title: '끝까지 책임지는 케어',
-              desc: '날짜 예약부터 확인 전화, 청소 시공 및 고객 검수까지 불편함 없도록 밀착 안내합니다.'
+              desc: '무료 상담부터 방문 견적, 청소 시공 및 고객 검수까지 불편함 없도록 밀착 안내합니다.'
             }
           ].map((card) => (
             <div
@@ -211,7 +211,7 @@ export const WhyView: React.FC = () => {
                 링크클린이 처음부터 안내해드립니다.
               </h2>
               <p className="text-slate-300 text-xs sm:text-sm mt-1">
-                청소 날짜 예약부터 청소 완료까지, 투명한 5단계로 진행합니다.
+                무료 상담부터 청소 완료까지, 투명한 5단계로 진행합니다.
               </p>
             </div>
 
@@ -256,7 +256,7 @@ export const WhyView: React.FC = () => {
               onClick={() => goToReservationWithService('move-in')}
               className="px-6 py-3 rounded-xl bg-[#38BDF8] hover:bg-[#0EA5E9] text-[#0A1D37] font-black text-sm cursor-pointer"
             >
-              청소 예약하기
+              무료 상담 신청하기
             </button>
             <button
               type="button"

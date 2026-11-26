@@ -66,7 +66,7 @@ export const FinalBookingCta: React.FC<{ onReserve: () => void }> = ({ onReserve
                 className="py-2.5 rounded-xl bg-[#38BDF8] hover:bg-[#0EA5E9] text-[#0A1D37] font-black text-xs sm:text-sm inline-flex items-center justify-center gap-1 cursor-pointer"
                 id="final-cta-reserve-btn"
               >
-                <Calendar className="w-4 h-4" /> 청소 예약
+                <Calendar className="w-4 h-4" /> 무료 상담
               </button>
               <a
                 href="tel:064-763-4545"

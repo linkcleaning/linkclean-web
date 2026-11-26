@@ -16,7 +16,7 @@ export const WEEKLY_POSTERS: WeeklyPoster[] = [
   { src: '/posters/weekly-04.jpg', title: '공사는 끝! 청소는 시작 · 준공청소', alt: '제주 준공청소 포스터 — 시멘트 가루, 스티커, 페인트 자국까지' },
   { src: '/posters/weekly-05.jpg', title: '마지막까지 정성껏 · 유품정리', alt: '제주 유품정리·집안 정리 포스터 — 귀중품·서류·사진은 꼭 유족께' },
   { src: '/posters/weekly-06.jpg', title: '이 냄새, 어디서 나지? · 오존 탈취', alt: '오존 살균 탈취 포스터 — 담배, 반려동물, 곰팡이, 음식, 새집 냄새' },
-  { src: '/posters/weekly-07.jpg', title: '높이? 그게 뭔데요? · 외벽·고소', alt: '링크클린 × 클린앤스카이 외벽·유리창·간판 고소 청소 포스터 — 스카이차, 로프 작업' },
+  { src: '/posters/weekly-07.jpg', title: '높이? 그게 뭔데요? · 외벽·고소', alt: '링크클린 외벽·유리창·간판 고소 청소 포스터 — 스카이차, 로프 작업' },
   { src: '/posters/weekly-08.jpg', title: '후기 쓰면 커피가 공짜! · 이벤트', alt: '링크클린 고객 이벤트 포스터 — 네이버 플레이스 후기, 지인 소개 시 커피 1잔' },
   { src: '/posters/weekly-09.jpg', title: '버리는 날 놓쳤수꽈? · 비워마씸', alt: '비워마씸 제주 문 앞 쓰레기 수거 포스터 — 소량 수거 9,900원, 밤 10시~아침 6시 수거' },
   { src: '/posters/weekly-10.jpg', title: '청소 경력 12년 · 청소관리사 1급', alt: '제주 청소업체 링크클린 포스터 — 2016년 설립, 제주 전 지역, 무료 견적' },

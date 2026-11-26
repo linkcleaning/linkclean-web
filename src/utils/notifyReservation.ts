@@ -32,8 +32,8 @@ export async function notifyReservation(r: Reservation): Promise<void> {
     property_type: r.property_type,
     area: r.area,
     message: [
-      r.cleaning_date_hint ? `청소희망일: ${r.cleaning_date_hint}` : '',
       r.customer_message,
+      r.cleaning_date_hint ? `청소희망일: ${r.cleaning_date_hint}` : '',
       r.refund_agreed ? '[취소·환불규정 동의함]' : '',
     ]
       .filter(Boolean)

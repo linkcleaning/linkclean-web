@@ -1,7 +1,7 @@
 import React from 'react';
 import { BOOKING_STEPS } from '../data/bookingProcess';
 
-/** 청소 예약 진행 순서 안내 (밝은 배경용). compact = 번호+짧은 이름 한 줄 */
+/** 상담·예약 진행 순서 안내 (밝은 배경용). compact = 번호+짧은 이름 한 줄 */
 export const BookingProcessNotice: React.FC<{ compact?: boolean; className?: string }> = ({ compact = false, className = '' }) => {
   if (compact) {
     return (
@@ -22,7 +22,7 @@ export const BookingProcessNotice: React.FC<{ compact?: boolean; className?: str
   return (
     <div className={`rounded-2xl border border-sky-200 bg-sky-50/70 p-3 sm:p-4 ${className}`}>
       <p className="text-xs sm:text-sm font-extrabold text-[#0A1D37] mb-2">
-        📅 청소 예약은 이렇게 진행돼요
+        📞 상담부터 예약까지 이렇게 진행돼요
       </p>
       <ol className="grid grid-cols-1 sm:grid-cols-5 gap-1.5 sm:gap-2">
         {BOOKING_STEPS.map((s) => (
@@ -41,7 +41,7 @@ export const BookingProcessNotice: React.FC<{ compact?: boolean; className?: str
         ))}
       </ol>
       <p className="mt-2 text-[11px] text-slate-500">
-        ※ 예약 신청만으로는 비용이 들지 않아요. <b className="text-[#0A1D37]">계약금 입금 시점에 예약이 확정</b>됩니다.
+        ※ 상담 신청만으로는 비용이 들지 않아요. 금액이 맞으면 <b className="text-[#0A1D37]">계약금 입금 시점에 예약이 확정</b>됩니다.
       </p>
     </div>
   );

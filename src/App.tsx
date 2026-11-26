@@ -4,7 +4,7 @@ import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { MobileBottomBar } from './components/MobileBottomBar';
 import { FloatingQuickMenu } from './components/FloatingQuickMenu';
-import { ReservationWizard } from './components/ReservationWizard';
+import { ConsultWizard } from './components/ConsultWizard';
 import { HomeView } from './views/HomeView';
 import { AboutView } from './views/AboutView';
 import { ServiceListView } from './views/ServiceListView';
@@ -54,7 +54,7 @@ const AppContent: React.FC = () => {
         {currentView === 'defect' && <ChecklistView key="defect" kind="defect" />}
         {currentView === 'refund' && <RefundView />}
         {currentView === 'qna' && <QnaView />}
-        {currentView === 'reservation' && <ReservationWizard />}
+        {currentView === 'reservation' && <ConsultWizard />}
         {currentView === 'login' && <LoginView />}
         {currentView === 'register' && <RegisterView />}
         {currentView === 'mypage' && <MyPageView />}

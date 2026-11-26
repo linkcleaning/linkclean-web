@@ -3,7 +3,7 @@ import { CalendarCheck, PhoneCall, MapPin, CreditCard, Sparkles, ShieldCheck } f
 import { BOOKING_STEPS } from '../data/bookingProcess';
 
 /**
- * 첫 화면(히어로) 안의 "청소 예약 진행 순서" 요약.
+ * 첫 화면(히어로) 안의 "상담·예약 진행 순서" 요약.
  * 내용은 src/data/bookingProcess.ts 의 BOOKING_STEPS 를 그대로 씁니다.
  */
 const ICONS = [CalendarCheck, PhoneCall, MapPin, CreditCard, Sparkles];
@@ -29,7 +29,7 @@ export const HeroProcessSteps: React.FC<{ variant?: 'mobile' | 'desktop' }> = ({
         <div className="flex items-center justify-between mb-1.5">
           <span className="flex items-center gap-1.5 text-[11px] font-black text-[#38BDF8]">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-            청소 예약 진행 순서
+            상담·예약 진행 순서
           </span>
           <span className="text-[9px] text-slate-400">눌러서 설명 보기</span>
         </div>
@@ -84,7 +84,7 @@ export const HeroProcessSteps: React.FC<{ variant?: 'mobile' | 'desktop' }> = ({
     <div className={desktop ? '' : 'mb-3.5'}>
       <div className={`flex items-center gap-1.5 font-black text-[#38BDF8] ${desktop ? 'text-xs mb-3' : 'text-[11px] mb-2'}`}>
         <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
-        청소 예약 진행 순서 · 제주에 안 계셔도 사진 리포트로 확인
+        상담·예약 진행 순서 · 제주에 안 계셔도 사진 리포트로 확인
       </div>
 
       <ol className={desktop ? 'grid grid-cols-2 lg:grid-cols-5 gap-2.5 lg:gap-5' : 'space-y-1.5'}>

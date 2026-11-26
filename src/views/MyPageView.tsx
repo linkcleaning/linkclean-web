@@ -172,7 +172,7 @@ export const MyPageView: React.FC = () => {
             onClick={() => goToReservationWithService('move-in')}
             className="px-4 py-2 rounded-full bg-[#38BDF8] hover:bg-[#0EA5E9] text-white text-xs font-bold transition-all flex items-center gap-1 shadow-sm cursor-pointer"
           >
-            + 새 청소 예약
+            + 새 상담 신청
           </button>
         </div>
 
@@ -183,13 +183,13 @@ export const MyPageView: React.FC = () => {
             </div>
             <h3 className="font-bold text-[#0A1D37]">등록된 예약 내역이 없습니다.</h3>
             <p className="text-xs text-slate-500 max-w-sm mx-auto">
-              청소 날짜를 먼저 잡아두시면 확인 전화로 정직한 견적을 안내해드립니다.
+              무료 상담을 신청하시면 전화로 정직한 견적을 안내해드립니다.
             </p>
             <button
               onClick={() => goToReservationWithService('move-in')}
               className="px-6 py-2.5 rounded-full bg-[#38BDF8] hover:bg-[#0EA5E9] text-white text-xs font-bold cursor-pointer"
             >
-              청소 예약 신청하기
+              무료 상담 신청하기
             </button>
           </div>
         ) : (
