@@ -13,6 +13,7 @@ import { HOME_FAQS } from '../src/data/homeFaqs.ts';
 import { QNA_SECTIONS, QNA_ALL } from '../src/data/qnaGuide.ts';
 import { renderStories } from './render-stories.mjs';
 import { renderGuides } from './render-guides.mjs';
+import { renderPromise } from './render-promise.mjs';
 
 const DIST = path.resolve('dist');
 const { site, pages } = JSON.parse(fs.readFileSync(path.resolve('src/data/seoPages.json'), 'utf8'));
@@ -173,6 +174,8 @@ fs.writeFileSync(
 const storyPaths = renderStories({ DIST, site, today });
 // 제주 청소 상식 Q&A (AI 검색 인용용)
 const guidePaths = renderGuides({ DIST, site, today });
+// 링크클린 약속 한 장 (해 드리는 일 / 하지 않는 일)
+const promisePaths = renderPromise({ DIST, site });
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -185,6 +188,7 @@ ${pages
   </url>`
   )
   .join('\n')}
+${promisePaths.map((p) => `  <url>\n    <loc>${site}${p}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>0.8</priority>\n  </url>`).join('\n')}
 ${guidePaths.map((p) => `  <url>\n    <loc>${site}${p}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>0.7</priority>\n  </url>`).join('\n')}
 ${storyPaths.map((p) => `  <url>\n    <loc>${site}${p}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>0.6</priority>\n  </url>`).join('\n')}
 </urlset>
