@@ -4,8 +4,12 @@ import { WEEKLY_POSTERS, weeklyPosterIndex } from '../data/weeklyPosters';
 
 /**
  * 이번 주 링크클린 포스터 — 매주 월요일 자동으로 바뀝니다.
- * 카드를 누르면 크게 보이고, 좌우로 다른 포스터도 넘겨볼 수 있어요.
+ * 포스터 12장을 작게 옆으로 나란히(이번 주 것 맨 앞) 보여 주고, 누르면 크게 보며 좌우로 넘겨요.
+ * 새 포스터를 넣으면 public/posters/thumb/ 에 작은 그림(270x360)도 같이 넣어 주세요(없으면 원본을 씀).
  */
+/** 작은 그림(public/posters/thumb/) — 없으면 원본으로 */
+const thumb = (src: string) => src.replace('/posters/', '/posters/thumb/');
+
 export const WeeklyPosterCard: React.FC = () => {
   const week = weeklyPosterIndex();
   const poster = WEEKLY_POSTERS[week];
@@ -28,24 +32,46 @@ export const WeeklyPosterCard: React.FC = () => {
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <button
-        type="button"
-        onClick={() => {
-          setI(week);
-          setOpen(true);
-        }}
-        className="w-full text-left rounded-2xl sm:rounded-3xl border-2 border-[#0A1D37] bg-[#FFD400] shadow-[5px_5px_0_#0A1D37] hover:-translate-y-0.5 transition-all p-3 sm:p-4 flex items-center gap-3 sm:gap-5 cursor-pointer"
-      >
-        <span className="relative w-16 h-[86px] sm:w-20 sm:h-[106px] shrink-0 rounded-lg overflow-hidden border-2 border-[#0A1D37] bg-white">
-          <img src={poster.src} alt={poster.alt} loading="lazy" className="w-full h-full object-cover" />
-        </span>
-        <span className="flex-1 min-w-0">
+      <div className="rounded-2xl sm:rounded-3xl border-2 border-[#0A1D37] bg-[#FFD400] shadow-[5px_5px_0_#0A1D37] p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-5">
+        <div className="lg:w-56 shrink-0 min-w-0">
           <span className="block text-[10px] sm:text-xs font-black text-rose-600 tracking-wider">THIS WEEK · 이번 주 링크클린</span>
           <span className="block text-base sm:text-xl font-black text-[#0A1D37] leading-snug">{poster.title}</span>
-          <span className="block text-[11px] sm:text-sm text-[#0A1D37]/70">매주 월요일 새 포스터로 바뀌어요</span>
-        </span>
-        <span className="shrink-0 px-3 py-2 rounded-xl bg-[#0A1D37] text-white text-xs sm:text-sm font-black">크게 보기</span>
-      </button>
+          <span className="block text-[11px] sm:text-sm text-[#0A1D37]/70">포스터를 누르면 크게 보여요 · 옆으로 밀어 보세요</span>
+        </div>
+        <div className="relative flex-1 min-w-0">
+          <div className="flex gap-2 sm:gap-3 overflow-x-auto snap-x pb-1 pr-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            {Array.from({ length: n }, (_, k) => (week + k) % n).map((idx, k) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => {
+                  setI(idx);
+                  setOpen(true);
+                }}
+                aria-label={`${WEEKLY_POSTERS[idx].title} 포스터 크게 보기`}
+                className={`relative snap-start shrink-0 rounded-lg overflow-hidden border-2 border-[#0A1D37] bg-white hover:-translate-y-0.5 transition-transform cursor-pointer ${
+                  k === 0 ? 'w-[84px] h-[112px] sm:w-[105px] sm:h-[140px] ring-4 ring-rose-500/80' : 'w-[72px] h-[96px] sm:w-[90px] sm:h-[120px]'
+                }`}
+              >
+                <img
+                  src={thumb(WEEKLY_POSTERS[idx].src)}
+                  onError={(e) => {
+                    const t = e.currentTarget;
+                    if (t.src.indexOf('/thumb/') > -1) t.src = WEEKLY_POSTERS[idx].src;
+                  }}
+                  alt={WEEKLY_POSTERS[idx].alt}
+                  loading={k < 4 ? 'eager' : 'lazy'}
+                  className="w-full h-full object-cover"
+                />
+                {k === 0 && (
+                  <span className="absolute top-0 left-0 px-1.5 py-0.5 rounded-br-md bg-rose-500 text-white text-[10px] font-black">이번 주</span>
+                )}
+              </button>
+            ))}
+          </div>
+          <span aria-hidden="true" className="pointer-events-none absolute right-0 top-0 bottom-1 w-8 bg-gradient-to-l from-[#FFD400] to-transparent" />
+        </div>
+      </div>
 
       {open && (
         <div
