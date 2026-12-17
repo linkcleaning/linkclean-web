@@ -5,7 +5,7 @@ import { TEAMS_PER_DAY, getScheduledTeams, BOOKING_FLOW_TEXT } from '../data/boo
 import { checkSonEopNeunNal } from '../utils/lunarCalendar';
 
 /**
- * 홈 맨 아래 마무리 칸 — "앞으로 2주 남은 청소 날짜"를 보여주고, 누르면 그 날짜로 바로 예약.
+ * 홈 맨 아래 마무리 칸 — "앞으로 2주 여유 있는 날짜"를 보여주고, 누르면 그 날짜로 무료 상담 신청(11/26부터 예약 대신 상담).
  * 예약 화면 달력과 같은 규칙(하루 2팀)을 씁니다.
  */
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
@@ -53,11 +53,11 @@ export const FinalBookingCta: React.FC<{ onReserve: () => void }> = ({ onReserve
             </span>
             <h2 className="text-xl sm:text-3xl font-black tracking-tight leading-snug">
               원하는 날짜,
-              <br className="hidden lg:block" /> 비어 있을 때 먼저 잡으세요.
+              <br className="hidden lg:block" /> 여유 있을 때 먼저 상담하세요.
             </h2>
             <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-              앞으로 2주 중 <b className="text-white">{openCount}일</b> 예약 가능해요. 날짜를 누르면 바로 예약으로 이어집니다.
-              <span className="block text-[11px] text-slate-400 mt-1">신청만으로는 비용이 없고, 확인 전화 후 계약금 입금 시 확정돼요.</span>
+              앞으로 2주 중 <b className="text-white">{openCount}일</b> 여유가 있어요. 날짜를 누르면 그 날짜로 무료 상담 신청이 이어져요.
+              <span className="block text-[11px] text-slate-400 mt-1">아직 예약이 아니에요. 전화 상담 후 금액이 맞을 때 계약금으로 날짜가 확정돼요.</span>
             </p>
             <div className="grid grid-cols-3 gap-1.5 sm:gap-2 pt-1">
               <button
