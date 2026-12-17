@@ -501,8 +501,6 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
   }
 };
 
-// Aliases for compatibility
-SERVICE_DETAILS['special'] = SERVICE_DETAILS['partial'];
 
 export const INITIAL_PORTFOLIO: PortfolioItem[] = [
   {

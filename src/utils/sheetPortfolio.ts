@@ -7,7 +7,7 @@ import { PortfolioItem, PortfolioCategory } from '../types';
  * 비어 있으면 홈페이지에 기본으로 들어 있는 사례를 그대로 보여줍니다.
  * 설정 방법: docs/portfolio-sheet/설정방법.md
  */
-export const PORTFOLIO_SHEET_CSV_URL = '';
+export const PORTFOLIO_SHEET_CSV_URL: string = '';
 
 const CATEGORIES: PortfolioCategory[] = ['주방', '욕실', '화장실', '곰팡이', '거실', '유리창', '베란다', '상가', '쓰레기집', '기타'];
 

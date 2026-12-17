@@ -193,11 +193,11 @@ const naverPhoneConversion = () => {
       </div>
 
       <div className="max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-6 h-16">
+        <div className="flex items-center justify-between gap-2 sm:gap-6 h-16">
           {/* Brand Logo */}
           <button
             onClick={() => handleNavClick('home')}
-            className="group focus:outline-none cursor-pointer shrink-0"
+            className="group focus:outline-none cursor-pointer shrink min-w-0"
             id="header-logo-btn"
           >
             <BrandLogo variant="light" size="md" />
@@ -445,7 +445,7 @@ const naverPhoneConversion = () => {
           </div>
 
           {/* Mobile Hamburger Toggle */}
-          <div className="flex xl:hidden items-center gap-2">
+          <div className="flex xl:hidden items-center gap-1.5 shrink-0">
             {currentView !== 'home' && (
               <button
                 onClick={() => handleNavClick('home')}
@@ -454,7 +454,7 @@ const naverPhoneConversion = () => {
                 aria-label="홈으로 가기"
               >
                 <Home className="w-3.5 h-3.5 text-[#38BDF8]" />
-                홈
+                <span className="hidden min-[400px]:inline">홈</span>
               </button>
             )}
             <button

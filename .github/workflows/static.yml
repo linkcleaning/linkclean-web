@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   # 제주 날씨·블로그 새 글을 새로 받기 위해 3시간마다 자동으로 다시 배포
   schedule:
-    - cron: '23 */3 * * *'
+    - cron: '17 */3 * * *'
 
 permissions:
   contents: read
