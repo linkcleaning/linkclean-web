@@ -8,9 +8,9 @@ import { BookOpen, X, ExternalLink } from 'lucide-react';
  */
 const MAGAZINE = {
   title: '월간 링크 매거진',
-  issue: '2호 · 12월호',
-  url: '/magazine/2/',
-  cover: '/magazine/2/pages/p-1.jpg',
+  issue: '3호 · 1월호',
+  url: '/magazine/3/',
+  cover: '/magazine/3/pages/p-1.jpg',
 };
 
 export const MagazineCard: React.FC<{ bare?: boolean }> = ({ bare = false }) => {
