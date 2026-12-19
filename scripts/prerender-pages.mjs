@@ -144,9 +144,12 @@ function render(page) {
     .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${esc(page.title)}$2`)
     .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${esc(page.description)}$2`)
     .replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`)
-    .replace('</head>', () => `    ${pageJsonLd(page)}\n  </head>`);
+    .replace('</head>', () => `    ${pageJsonLd(page)}\n    <style>#boot-cover{position:fixed;inset:0;z-index:2147483000;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:800 18px/1 sans-serif;color:#0A1D37;animation:bootOut .3s ease 4s forwards}#boot-cover img{width:72px;height:72px;object-fit:contain}@keyframes bootOut{to{opacity:0;visibility:hidden}}</style>\n    <noscript><style>#boot-cover{display:none}</style></noscript>\n  </head>`);
 
+  // 화면이 뜨기 전 1초쯤 검색용 글이 그대로 보이지 않게, 로고 화면으로 덮어 둔다(대표님 12/19).
+  // React가 #root 를 그리면 이 덮개는 저절로 사라진다. 자바스크립트가 안 되는 경우를 위해 4초 뒤에도 스스로 사라짐.
   const content = `
+      <div id="boot-cover" aria-hidden="true"><img src="/logo.png" alt="" width="72" height="72" /><span>링크클린</span></div>
       <div id="seo-content" style="max-width:860px;margin:0 auto;padding:24px 16px;font-family:sans-serif;color:#0A1D37">
         <h1>${esc(page.h1)}</h1>
         ${page.body.map((t) => `<p>${esc(t)}</p>`).join('\n        ')}
