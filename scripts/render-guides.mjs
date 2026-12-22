@@ -74,7 +74,7 @@ ${(g.why || []).map((p) => `<p>${esc(p)}</p>`).join('\n')}
 ${g.safety ? `<p><b>⚠ 안전 주의:</b> ${esc(g.safety)}</p>` : ''}
 <h2>전문가에게 맡기면 좋은 경우</h2>
 <ul>${(g.pro || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
-<p>제주 전역은 링크클린(☎ 064-763-4545), 서귀포·타운하우스 관리는 자매업체 이케이클린(☎ 050-6744-1126)이 함께 맡고 있습니다.</p>
+<p>제주시·서귀포시 전 지역 링크클린(☎ <a href="tel:064-763-4545">064-763-4545</a>)이 직접 방문합니다.</p>
 ${g.related?.length ? `<h3>함께 보면 좋은 페이지</h3><ul>${g.related.map((r) => `<li><a href="${esc(r.href)}">${esc(r.label)}</a></li>`).join('')}</ul>` : ''}
 ${g.keywords?.length ? `<div class="tags">${g.keywords.map((t) => `<span>${esc(t)}</span>`).join('')}</div>` : ''}
 </article>

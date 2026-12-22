@@ -118,7 +118,7 @@ ${s.tags?.length ? `<div class="tags">${s.tags.map((t) => `<span>${esc(t)}</span
 
   // 목록 페이지
   const list = stories
-    .map((s) => `<a href="/stories/${s.slug}/">${s.cover ? `<img src="${s.cover}" alt="" loading="lazy" />` : ''}<b>${esc(s.title)}</b><small>${esc(s.date)} · ${esc(s.description || '')}</small></a>`)
+    .map((s) => `<a href="/stories/${s.slug}/">${s.cover ? `<img src="${s.cover}" alt="${esc(s.title)} 현장 사진" loading="lazy" />` : ''}<b>${esc(s.title)}</b><small>${esc(s.date)} · ${esc(s.description || '')}</small></a>`)
     .join('\n');
   const listBody = `<p class="crumb"><a href="/">홈</a> › 현장 기록</p>
 <h1>제주 청소 현장 기록</h1>
