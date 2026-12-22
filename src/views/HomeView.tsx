@@ -150,7 +150,7 @@ export const HomeView: React.FC = () => {
                   비대면 사진 리포트 안심 시공
                 </span>
               </div>
-              <h1 className="text-[11px] font-bold text-blue-200 mb-1 tracking-tight">제주 입주청소·이사청소 전문 링크클린</h1>
+              <h1 className="text-[11px] font-bold text-blue-200 mb-1 tracking-tight">제주 청소업체 링크클린 · 입주·이사·준공·특수청소</h1>
               <p className="text-xl sm:text-2xl font-black leading-tight mb-2 tracking-tight text-white">
                 "제주에 없어도 괜찮아요.<br />
                 <span className="text-[#38BDF8]">청소 전·후를 사진으로</span> 보내드립니다."
