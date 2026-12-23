@@ -482,7 +482,7 @@ export const HomeView: React.FC = () => {
           const modalItem = portfolio.find((p) => p.id === baModalId);
           return (
             <>
-              <div className="max-w-5xl mx-auto grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2 sm:gap-3 mb-3 sm:mb-6">
+              <div className="max-w-5xl mx-auto grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-3 mb-3 sm:mb-6">
                 {thumbs.map((p) => (
                   <button
                     key={p.id}
@@ -608,7 +608,7 @@ export const HomeView: React.FC = () => {
         <div
           ref={svcScrollRef}
           onScroll={onSvcScroll}
-          className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-3 pt-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-4 lg:grid-cols-7 sm:gap-3 sm:overflow-visible no-scrollbar"
+          className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-3 pt-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 lg:grid-cols-4 sm:gap-4 sm:overflow-visible no-scrollbar"
         >
           {[
             {
@@ -659,7 +659,7 @@ export const HomeView: React.FC = () => {
               className="w-[72vw] max-w-[270px] sm:max-w-none sm:w-auto shrink-0 snap-start bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-100 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between group"
             >
               <div>
-                <div className="relative h-32 sm:h-28 overflow-hidden bg-slate-100">
+                <div className="relative h-32 sm:h-36 overflow-hidden bg-slate-100">
                   <img
                     src={svc.img}
                     alt={svc.title}
@@ -682,14 +682,14 @@ export const HomeView: React.FC = () => {
               <div className="p-3 sm:p-2.5 border-t border-slate-100 mt-auto flex items-center justify-between gap-1.5">
                 <button
                   onClick={() => goToServiceDetail(svc.id)}
-                  className="px-2.5 sm:px-2 py-1.5 rounded-lg text-[11px] font-bold text-slate-700 hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer"
+                  className="whitespace-nowrap px-2.5 sm:px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-slate-700 hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer"
                   id={`service-card-detail-${svc.id}`}
                 >
                   상세보기
                 </button>
                 <button
                   onClick={() => goToReservationWithService(svc.id)}
-                  className="px-3 sm:px-2 py-1.5 rounded-lg text-[11px] font-bold text-white bg-[#38BDF8] hover:bg-[#0EA5E9] transition-colors cursor-pointer flex items-center gap-1 shadow-xs"
+                  className="whitespace-nowrap px-3 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold text-white bg-[#38BDF8] hover:bg-[#0EA5E9] transition-colors cursor-pointer flex items-center gap-1 shadow-xs"
                 >
                   <Calendar className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                   무료 상담
@@ -839,11 +839,13 @@ export const HomeView: React.FC = () => {
       {/* =========================================================================
           SECTION 07.5 — 자주 묻는 질문 (FAQ)
       ========================================================================= */}
-      <HomeFaqSection />
+      {/* 자주 묻는 질문 + 상담 전 사전 고지: PC에서는 나란히(달력 박스와 같은 폭) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-3 lg:gap-5 items-start">
+        <HomeFaqSection bare />
+        <PreNoticeBox bare />
+      </section>
 
 
-      {/* 상담 전 사전 고지 (분쟁 방지) */}
-      <PreNoticeBox />
 
       {/* =========================================================================
           SECTION 08 — 마무리: 앞으로 2주 남은 청소 날짜 (누르면 그 날짜로 예약)

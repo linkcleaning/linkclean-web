@@ -9,23 +9,23 @@ const ITEMS = [
   { t: '현장에 안 계셔도 사진으로 확인하고 결제해요', d: '비대면으로 진행하면 작업 전·후 사진 리포트를 보내 드리고, 확인하신 뒤 잔금을 결제하시면 됩니다.' },
 ];
 
-export const PreNoticeBox: React.FC = () => {
+export const PreNoticeBox: React.FC<{ bare?: boolean }> = ({ bare }) => {
   const [open, setOpen] = useState(false);
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="rounded-2xl sm:rounded-3xl border border-slate-200 bg-white shadow-xs">
+    <section className={bare ? '' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'}>
+      <div className="rounded-2xl border border-slate-200 bg-white shadow-xs">
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="w-full flex items-center gap-3 px-4 sm:px-6 py-3.5 sm:py-4 text-left cursor-pointer"
+          className="w-full flex items-center gap-3 px-4 py-3.5 sm:px-6 sm:py-5 text-left cursor-pointer"
         >
-          <span className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 grid place-items-center shrink-0"><ClipboardCheck className="w-5 h-5" /></span>
+          <span className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-emerald-50 text-emerald-700 grid place-items-center shrink-0"><ClipboardCheck className="w-5 h-5" /></span>
           <span className="flex-1 min-w-0">
-            <span className="block text-sm sm:text-lg font-black text-[#0A1D37]">상담 전에 꼭 알려 드리는 4가지</span>
+            <span className="block text-base sm:text-2xl font-extrabold tracking-tight text-[#0A1D37]">상담 전에 꼭 알려 드리는 4가지</span>
             <span className="block text-[11px] sm:text-sm text-slate-500">작업 당일 서로 당황하지 않도록 미리 안내드려요</span>
           </span>
-          <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform ${open ? 'rotate-180' : ''}`} />
+          <span className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center transition-transform duration-200 ${open ? 'rotate-180 bg-emerald-600 text-white' : 'bg-slate-100 text-slate-500'}`}><ChevronDown className="w-4 h-4" /></span>
         </button>
         {open && (
           <ol className="px-4 sm:px-6 pb-4 sm:pb-5 grid sm:grid-cols-2 gap-2 sm:gap-3">

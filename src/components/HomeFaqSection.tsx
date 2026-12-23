@@ -2,14 +2,14 @@ import React, { useState } from 'react';
 import { HOME_FAQS } from '../data/homeFaqs';
 import { ChevronDown, HelpCircle, PhoneCall, MessageCircle } from 'lucide-react';
 
-export const HomeFaqSection: React.FC = () => {
+export const HomeFaqSection: React.FC<{ bare?: boolean }> = ({ bare }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [showAll, setShowAll] = useState(false);
 
   const faqs = HOME_FAQS;
 
   return (
-    <section id="faq-section" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 sm:py-6">
+    <section id="faq-section" className={bare ? '' : 'max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 sm:py-6'}>
       {/* 제목을 누르면 질문 목록이 펼쳐짐 */}
       <button
         type="button"
