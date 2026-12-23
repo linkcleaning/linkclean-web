@@ -52,11 +52,11 @@ export const FinalBookingCta: React.FC<{ onReserve: () => void }> = ({ onReserve
               하루 2팀만 · 청소 경력 12년 링크클린
             </span>
             <h2 className="text-xl sm:text-3xl font-black tracking-tight leading-snug">
-              원하는 날짜,
-              <br className="hidden lg:block" /> 여유 있을 때 먼저 상담하세요.
+              원하는 청소 날짜,
+              <br className="hidden lg:block" /> 아직 남아 있어요.
             </h2>
             <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-              앞으로 2주 중 <b className="text-white">{openCount}일</b> 여유가 있어요. 날짜를 누르면 그 날짜로 무료 상담 신청이 이어져요.
+              하루 2팀만 받아요. 앞으로 2주 중 <b className="text-white">{openCount}일</b> 남아 있고, 날짜를 누르면 그 날로 무료 견적 문의가 돼요.
               <span className="block text-[11px] text-slate-400 mt-1">아직 예약이 아니에요. 전화 상담 후 금액이 맞을 때 계약금으로 날짜가 확정돼요.</span>
             </p>
             <div className="grid grid-cols-3 gap-1.5 sm:gap-2 pt-1">
