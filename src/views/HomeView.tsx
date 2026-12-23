@@ -21,6 +21,7 @@ import { PreNoticeBox } from '../components/PreNoticeBox';
 import { BlogNewsSection } from '../components/BlogNewsSection';
 import { FinalBookingCta } from '../components/FinalBookingCta';
 import { ReviewSourceBadge } from '../components/ReviewSourceBadge';
+import { SunlightTipCard } from '../components/SunlightTipCard';
 import {
   Calendar,
   CheckCircle2,
@@ -884,6 +885,9 @@ export const HomeView: React.FC = () => {
           <span className="shrink-0 px-3 py-2 rounded-xl bg-amber-400 text-[#0A1D37] text-xs sm:text-sm font-black">방법 보기 →</span>
         </button>
       </section>
+
+      {/* 이사 전 꿀팁 — 채광·일조량 1분 확인법 (대표님 12/24) */}
+      <SunlightTipCard onConsult={() => goToReservationWithService('move-in')} />
 
       {/* =========================================================================
           SECTION 06.5 — 전문가 청소 팁 & 프로모션 통합 게시판 (정보성/홍보성)
