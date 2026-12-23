@@ -3,6 +3,8 @@ import { useApp } from '../context/AppContext';
 import { Sparkles, Calendar, ShieldCheck, Award, Users, FileCheck, ChevronRight } from 'lucide-react';
 import { PressMentionCard } from '../components/PressMentionCard';
 import { SERVICE_DETAILS } from '../data/initialData';
+import { LinkAppsCard } from '../components/LinkAppsCard';
+import { OwnerEquipmentSection } from '../components/OwnerEquipmentSection';
 
 export const AboutView: React.FC = () => {
   const { goToReservationWithService, goToServiceDetail } = useApp();
@@ -172,15 +174,21 @@ export const AboutView: React.FC = () => {
         </div>
       </div>
 
+      {/* 대표 직접 시공 · 보유 장비 (대표님 12/23 리뉴얼) */}
+      <OwnerEquipmentSection />
+
+      {/* 링크클린이 만든 무료 생활앱 (홈에서 옮김 — 대표님 12/23) */}
+      <LinkAppsCard />
+
       {/* Final Action CTA - Bento Card */}
       <div className="bg-[#0A1D37] text-white rounded-3xl p-8 sm:p-12 text-center space-y-6 shadow-sm relative overflow-hidden">
         <div className="max-w-xl mx-auto space-y-3">
           <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
             직접 확인하고 약속하는 링크클린의 청소,<br />
-            지금 방문 견적을 신청해보세요.
+            지금 무료 상담을 신청해 보세요.
           </h3>
           <p className="text-slate-300 text-xs sm:text-sm">
-            원하시는 날짜와 시간을 직접 선택하시면 전문 상담사가 현장을 찾아 친절하게 견적을 산출해 드립니다.
+            청소 종류와 평수만 남겨 주시면 전화로 먼저 상담드리고, 필요할 때만 무료로 방문해 정확히 견적을 드립니다.
           </p>
         </div>
         <div>

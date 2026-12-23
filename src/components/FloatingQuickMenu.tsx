@@ -108,7 +108,7 @@ const naverPhoneConversion = () => {
   return (
     <aside
       aria-label="빠른 문의 플로팅 메뉴"
-      className="fixed right-4 sm:right-6 bottom-16 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 z-40 flex flex-col gap-2.5 sm:gap-3 items-end select-none"
+      className="hidden lg:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col gap-2.5 sm:gap-3 items-end select-none"
     >
       {/* Mobile Backdrop when expanded */}
       {mobileExpanded && (

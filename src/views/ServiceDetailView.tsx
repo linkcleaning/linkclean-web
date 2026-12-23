@@ -190,11 +190,13 @@ export const ServiceDetailView: React.FC = () => {
       </div>
 
       {/* 작업 프로세스 */}
-      <div className="bg-[#0A1D37] text-white rounded-3xl p-6 sm:p-10 space-y-6 shadow-sm border border-slate-800">
+      <div className={`${service.id === 'memorial' ? 'bg-[#2F3A36] border-[#46534E]' : 'bg-[#0A1D37] border-slate-800'} text-white rounded-3xl p-6 sm:p-10 space-y-6 shadow-sm border`}>
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[#38BDF8] bg-[#38BDF8]/20 px-2.5 py-1 rounded-full border border-[#38BDF8]/30">WORKFLOW</span>
+          <span className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border ${service.id === 'memorial' ? 'text-[#D9CBB0] bg-[#D9CBB0]/15 border-[#D9CBB0]/30' : 'text-[#38BDF8] bg-[#38BDF8]/20 border-[#38BDF8]/30'}`}>
+            {service.id === 'memorial' ? '비밀 보장 · 5단계 안심 진행' : 'WORKFLOW'}
+          </span>
           <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight mt-2 text-white">
-            {service.name} 작업 진행 순서
+            {service.id === 'memorial' ? '유품정리·쓰레기집, 이렇게 조용히 정리합니다' : `${service.name} 작업 진행 순서`}
           </h2>
         </div>
 
@@ -202,14 +204,14 @@ export const ServiceDetailView: React.FC = () => {
           {service.processSteps.map((step) => (
             <div
               key={step.step}
-              className="flex flex-col sm:flex-row items-start sm:items-center gap-3.5 p-4 rounded-2xl bg-slate-800/80 border border-slate-700/80 hover:border-[#38BDF8]/40 transition-colors"
+              className={`flex flex-col sm:flex-row items-start sm:items-center gap-3.5 p-4 rounded-2xl border transition-colors ${service.id === 'memorial' ? 'bg-[#3A4742] border-[#55635D]' : 'bg-slate-800/80 border-slate-700/80 hover:border-[#38BDF8]/40'}`}
             >
-              <div className="font-mono font-bold text-xs px-2.5 py-1 rounded-lg bg-[#38BDF8] text-white shrink-0">
+              <div className={`font-bold text-xs px-2.5 py-1 rounded-lg shrink-0 ${service.id === 'memorial' ? 'bg-[#D9CBB0] text-[#2F3A36]' : 'font-mono bg-[#38BDF8] text-white'}`}>
                 {step.step}
               </div>
               <div className="flex-1">
                 <h3 className="font-bold text-white text-sm">{step.title}</h3>
-                <p className="text-xs text-slate-400 mt-0.5">{step.desc}</p>
+                <p className={`text-xs mt-0.5 ${service.id === 'memorial' ? 'text-[#C8D0CC]' : 'text-slate-400'}`}>{step.desc}</p>
               </div>
             </div>
           ))}

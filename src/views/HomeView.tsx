@@ -16,7 +16,8 @@ import { PromoSongPlayer } from '../components/PromoSongPlayer';
 import { SwipeRow } from '../components/SwipeRow';
 import { MagazineCard } from '../components/MagazineCard';
 import { WeeklyPosterCard } from '../components/WeeklyPosterCard';
-import { LinkAppsCard } from '../components/LinkAppsCard';
+import { ServiceMenuTable } from '../components/ServiceMenuTable';
+import { PreNoticeBox } from '../components/PreNoticeBox';
 import { BlogNewsSection } from '../components/BlogNewsSection';
 import { FinalBookingCta } from '../components/FinalBookingCta';
 import { ReviewSourceBadge } from '../components/ReviewSourceBadge';
@@ -455,43 +456,123 @@ export const HomeView: React.FC = () => {
         </div>
       </section>
 
-      {/* 링크클린 홍보송 플레이어 */}
-      <PromoSongPlayer />
-
-
-
-      {/* 오늘의 링크클린 새소식 (네이버 블로그 최신 글 자동) */}
-      <BlogNewsSection />
-
-      {/* 이번 주 링크클린 포스터 (매주 월요일 자동 교체) */}
-      <WeeklyPosterCard />
-
-      {/* 월간 링크 매거진 + 링크클린이 만든 무료 생활앱 (PC: 나란히) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-4">
-        <MagazineCard bare />
-        <LinkAppsCard />
-      </section>
-
-      {/* 신축 입주 안내 — 피톤치드는 링크클린이, 베이크아웃은 고객님이 (누르면 방법 페이지) */}
+      {/* =========================================================================
+          SECTION 06 — BEFORE / AFTER
+          "말보다 결과로 보여드리겠습니다." (Bento Frame)
+      ========================================================================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <button
-          type="button"
-          onClick={() => {
-            setCurrentView('bakeout');
-            window.scrollTo({ top: 0 });
-          }}
-          className="w-full text-left rounded-2xl sm:rounded-3xl border border-amber-300 bg-gradient-to-r from-amber-50 via-white to-emerald-50 shadow-sm hover:shadow-md transition-all p-4 sm:p-6 flex items-center gap-3 sm:gap-5 cursor-pointer"
-        >
-          <span className="w-11 h-11 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-amber-100 flex items-center justify-center text-xl sm:text-2xl">🏠</span>
-          <span className="flex-1 min-w-0">
-            <span className="block text-[10px] sm:text-xs font-black text-amber-700 tracking-wider">신축 입주 고객님께</span>
-            <span className="block text-sm sm:text-lg font-black text-[#0A1D37] leading-snug">
-              피톤치드 도포는 링크클린이,<br className="sm:hidden" /> 베이크아웃은 꼭 해주세요!
-            </span>
-            <span className="block text-[11px] sm:text-sm text-slate-500 leading-snug">새집 냄새 줄이는 방법 · 순서 · 주의사항</span>
+        <div className="text-center max-w-2xl mx-auto mb-4 sm:mb-8">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-[#38BDF8] bg-blue-50 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full border border-blue-100">
+            PROVEN RESULTS
           </span>
-          <span className="shrink-0 px-3 py-2 rounded-xl bg-amber-400 text-[#0A1D37] text-xs sm:text-sm font-black">방법 보기 →</span>
-        </button>
+          <h2 className="text-xl sm:text-3xl font-extrabold text-[#0A1D37] tracking-tight mt-2 sm:mt-3">
+            말보다 결과로 보여드리겠습니다.
+          </h2>
+          <p className="hidden sm:block text-slate-500 text-sm mt-1">
+            실제 시공 현장의 청소 전/후 차이를 슬라이더를 통해 확인하세요.
+          </p>
+        </div>
+
+        {/* 공간별 작은 사진 — 누르면 크게 (전/후 비교) */}
+        {(() => {
+          const cats: PortfolioCategory[] = ['주방', '욕실', '화장실', '곰팡이', '거실', '유리창', '베란다', '상가', '쓰레기집', '기타'];
+          const thumbs = cats
+            .map((c) => portfolio.find((p) => p.category === c))
+            .filter((p): p is NonNullable<typeof p> => !!p);
+          const modalItem = portfolio.find((p) => p.id === baModalId);
+          return (
+            <>
+              <div className="max-w-5xl mx-auto grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2 sm:gap-3 mb-3 sm:mb-6">
+                {thumbs.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => setBaModalId(p.id)}
+                    className="group relative aspect-square rounded-xl sm:rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-2xs cursor-pointer"
+                  >
+                    <img
+                      src={p.afterImage}
+                      alt={`${p.category} 청소 후`}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                    <span className="absolute inset-0 bg-gradient-to-t from-[#0A1D37]/80 via-transparent to-transparent" />
+                    <span className="absolute top-1.5 right-1.5 text-[9px] sm:text-[10px] font-black bg-white/90 text-[#0A1D37] px-1.5 py-0.5 rounded">전/후</span>
+                    <span className="absolute bottom-1.5 left-2 text-white text-xs sm:text-sm font-black">{p.category}</span>
+                  </button>
+                ))}
+              </div>
+              <p className="text-center text-[11px] sm:text-xs text-slate-400 mb-3 sm:mb-6">사진을 누르면 청소 전·후를 크게 비교해 볼 수 있어요</p>
+
+              {modalItem && (
+                <div
+                  className="fixed inset-0 z-50 bg-[#0A1D37]/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+                  onClick={() => setBaModalId(null)}
+                >
+                  <div
+                    className="relative bg-white rounded-2xl sm:rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-y-auto p-3 sm:p-6 animate-in zoom-in-95 duration-200"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <div className="flex items-center justify-between mb-2 sm:mb-3">
+                      <span className="text-xs font-black text-[#38BDF8] bg-blue-50 px-2.5 py-1 rounded-full">{modalItem.category}</span>
+                      <button
+                        type="button"
+                        onClick={() => setBaModalId(null)}
+                        aria-label="닫기"
+                        className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                    <BeforeAfterSlider
+                      beforeImage={modalItem.beforeImage}
+                      afterImage={modalItem.afterImage}
+                      title={modalItem.title}
+                      description={modalItem.description}
+                    />
+                    <div className="mt-3 flex gap-1.5 overflow-x-auto no-scrollbar">
+                      {thumbs.map((p) => (
+                        <button
+                          key={p.id}
+                          type="button"
+                          onClick={() => setBaModalId(p.id)}
+                          className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${
+                            p.id === modalItem.id ? 'bg-[#0A1D37] text-white border-[#0A1D37]' : 'bg-white text-slate-600 border-slate-200'
+                          }`}
+                        >
+                          {p.category}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+            </>
+          );
+        })()}
+
+        {/* 더 많은 사례: 갤러리 + 네이버 블로그 (한 줄) */}
+        <div className="max-w-4xl mx-auto grid grid-cols-2 gap-2 sm:gap-3">
+          <button
+            onClick={() => setCurrentView('portfolio')}
+            className="py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[#0A1D37] font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1 cursor-pointer shadow-2xs"
+            id="home-view-all-portfolio-btn"
+          >
+            청소사례 전체보기
+            <ChevronRight className="w-4 h-4 text-slate-400" />
+          </button>
+          <a
+            href="https://blog.naver.com/linkcleaning"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="py-3 rounded-xl bg-[#03C75A] hover:bg-[#02b350] text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shadow-2xs"
+            id="naver-blog-external-link-btn"
+          >
+            <span className="w-4 h-4 rounded bg-white text-[#03C75A] flex items-center justify-center font-black text-[10px] leading-none">N</span>
+            블로그 사례 더보기
+          </a>
+        </div>
       </section>
 
       {/* =========================================================================
@@ -510,7 +591,7 @@ export const HomeView: React.FC = () => {
               공간에 맞는 청소를 선택하세요.
             </h2>
             <p className="text-slate-500 text-xs sm:text-sm mt-0.5 sm:mt-1">
-              상황과 공간에 특화된 링크클린의 6대 전문 청소 라인업입니다.
+              상황과 공간에 특화된 링크클린의 7가지 전문 청소입니다.
             </p>
           </div>
           <button
@@ -652,7 +733,12 @@ export const HomeView: React.FC = () => {
           <span className="ml-1.5 text-[10px] font-bold text-slate-400">{svcIndex + 1} / {SVC_LAST + 1} · 옆으로 밀어보세요</span>
         </div>
 
-        {/* 서비스별 견적 기준 · 작업 범위 (예전 '현장 맞춤 견적 기준' 섹션을 여기로 합침) */}
+        {/* 메뉴판식 서비스별 작업 범위 (대표님 12/23 리뉴얼 — 기준 금액은 src/data/serviceMenu.ts 에서 입력) */}
+        <div className="mt-4 sm:mt-6">
+          <ServiceMenuTable onOpen={(id) => goToServiceDetail(id as ServiceType)} />
+        </div>
+
+        {/* 자세한 견적 기준 (접기) */}
         <div className="mt-4 sm:mt-6">
           <button
             type="button"
@@ -660,7 +746,7 @@ export const HomeView: React.FC = () => {
             aria-expanded={showPricing}
             className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl border border-[#38BDF8]/40 bg-white text-[#0A1D37] text-xs sm:text-sm font-bold shadow-xs hover:bg-blue-50 cursor-pointer"
           >
-            📋 서비스별 견적 기준 · 작업 범위 {showPricing ? '접기' : '보기'}
+            📋 견적은 이렇게 정해요 {showPricing ? '접기' : '보기'}
             <ChevronDown className={`w-4 h-4 text-[#38BDF8] transition-transform ${showPricing ? 'rotate-180' : ''}`} />
           </button>
           {showPricing && (
@@ -670,135 +756,6 @@ export const HomeView: React.FC = () => {
           )}
         </div>
       </section>
-
-      {/* =========================================================================
-          MIDWAY INTERACTIVE SOUNDBOARD — 청소 마스터 ASMR 리얼 사운드박스 & 선물 이벤트
-      ========================================================================= */}
-      <CleaningSoundboard />
-
-      {/* =========================================================================
-          SECTION 06 — BEFORE / AFTER
-          "말보다 결과로 보여드리겠습니다." (Bento Frame)
-      ========================================================================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-4 sm:mb-8">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-[#38BDF8] bg-blue-50 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full border border-blue-100">
-            PROVEN RESULTS
-          </span>
-          <h2 className="text-xl sm:text-3xl font-extrabold text-[#0A1D37] tracking-tight mt-2 sm:mt-3">
-            말보다 결과로 보여드리겠습니다.
-          </h2>
-          <p className="hidden sm:block text-slate-500 text-sm mt-1">
-            실제 시공 현장의 청소 전/후 차이를 슬라이더를 통해 확인하세요.
-          </p>
-        </div>
-
-        {/* 공간별 작은 사진 — 누르면 크게 (전/후 비교) */}
-        {(() => {
-          const cats: PortfolioCategory[] = ['주방', '욕실', '화장실', '곰팡이', '거실', '유리창', '베란다', '상가', '쓰레기집', '기타'];
-          const thumbs = cats
-            .map((c) => portfolio.find((p) => p.category === c))
-            .filter((p): p is NonNullable<typeof p> => !!p);
-          const modalItem = portfolio.find((p) => p.id === baModalId);
-          return (
-            <>
-              <div className="max-w-5xl mx-auto grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2 sm:gap-3 mb-3 sm:mb-6">
-                {thumbs.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => setBaModalId(p.id)}
-                    className="group relative aspect-square rounded-xl sm:rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 shadow-2xs cursor-pointer"
-                  >
-                    <img
-                      src={p.afterImage}
-                      alt={`${p.category} 청소 후`}
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                    <span className="absolute inset-0 bg-gradient-to-t from-[#0A1D37]/80 via-transparent to-transparent" />
-                    <span className="absolute top-1.5 right-1.5 text-[9px] sm:text-[10px] font-black bg-white/90 text-[#0A1D37] px-1.5 py-0.5 rounded">전/후</span>
-                    <span className="absolute bottom-1.5 left-2 text-white text-xs sm:text-sm font-black">{p.category}</span>
-                  </button>
-                ))}
-              </div>
-              <p className="text-center text-[11px] sm:text-xs text-slate-400 mb-3 sm:mb-6">사진을 누르면 청소 전·후를 크게 비교해 볼 수 있어요</p>
-
-              {modalItem && (
-                <div
-                  className="fixed inset-0 z-50 bg-[#0A1D37]/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
-                  onClick={() => setBaModalId(null)}
-                >
-                  <div
-                    className="relative bg-white rounded-2xl sm:rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-y-auto p-3 sm:p-6 animate-in zoom-in-95 duration-200"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <div className="flex items-center justify-between mb-2 sm:mb-3">
-                      <span className="text-xs font-black text-[#38BDF8] bg-blue-50 px-2.5 py-1 rounded-full">{modalItem.category}</span>
-                      <button
-                        type="button"
-                        onClick={() => setBaModalId(null)}
-                        aria-label="닫기"
-                        className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center cursor-pointer"
-                      >
-                        <X className="w-4 h-4" />
-                      </button>
-                    </div>
-                    <BeforeAfterSlider
-                      beforeImage={modalItem.beforeImage}
-                      afterImage={modalItem.afterImage}
-                      title={modalItem.title}
-                      description={modalItem.description}
-                    />
-                    <div className="mt-3 flex gap-1.5 overflow-x-auto no-scrollbar">
-                      {thumbs.map((p) => (
-                        <button
-                          key={p.id}
-                          type="button"
-                          onClick={() => setBaModalId(p.id)}
-                          className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer ${
-                            p.id === modalItem.id ? 'bg-[#0A1D37] text-white border-[#0A1D37]' : 'bg-white text-slate-600 border-slate-200'
-                          }`}
-                        >
-                          {p.category}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
-            </>
-          );
-        })()}
-
-        {/* 더 많은 사례: 갤러리 + 네이버 블로그 (한 줄) */}
-        <div className="max-w-4xl mx-auto grid grid-cols-2 gap-2 sm:gap-3">
-          <button
-            onClick={() => setCurrentView('portfolio')}
-            className="py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-[#0A1D37] font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1 cursor-pointer shadow-2xs"
-            id="home-view-all-portfolio-btn"
-          >
-            청소사례 전체보기
-            <ChevronRight className="w-4 h-4 text-slate-400" />
-          </button>
-          <a
-            href="https://blog.naver.com/linkcleaning"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="py-3 rounded-xl bg-[#03C75A] hover:bg-[#02b350] text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 shadow-2xs"
-            id="naver-blog-external-link-btn"
-          >
-            <span className="w-4 h-4 rounded bg-white text-[#03C75A] flex items-center justify-center font-black text-[10px] leading-none">N</span>
-            블로그 사례 더보기
-          </a>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          SECTION 06.5 — 전문가 청소 팁 & 프로모션 통합 게시판 (정보성/홍보성)
-      ========================================================================= */}
-      <CleaningTipsBoard />
 
       {/* =========================================================================
           SECTION 07 — 고객후기 (모바일 가로 스크롤 / 데스크톱 3열 그리드)
@@ -885,10 +842,64 @@ export const HomeView: React.FC = () => {
       <HomeFaqSection />
 
 
+      {/* 상담 전 사전 고지 (분쟁 방지) */}
+      <PreNoticeBox />
+
       {/* =========================================================================
           SECTION 08 — 마무리: 앞으로 2주 남은 청소 날짜 (누르면 그 날짜로 예약)
       ========================================================================= */}
       <FinalBookingCta onReserve={() => goToReservationWithService('move-in')} />
+
+      {/* 오늘의 링크클린 새소식 (네이버 블로그 최신 글 자동) */}
+      <BlogNewsSection />
+
+      {/* 이번 주 링크클린 포스터 (매주 월요일 자동 교체) */}
+      <WeeklyPosterCard />
+
+      {/* 월간 링크 매거진 (생활앱 칸은 회사소개로 옮김 — 대표님 12/23) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <MagazineCard bare />
+      </section>
+
+      {/* 신축 입주 안내 — 피톤치드는 링크클린이, 베이크아웃은 고객님이 (누르면 방법 페이지) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <button
+          type="button"
+          onClick={() => {
+            setCurrentView('bakeout');
+            window.scrollTo({ top: 0 });
+          }}
+          className="w-full text-left rounded-2xl sm:rounded-3xl border border-amber-300 bg-gradient-to-r from-amber-50 via-white to-emerald-50 shadow-sm hover:shadow-md transition-all p-4 sm:p-6 flex items-center gap-3 sm:gap-5 cursor-pointer"
+        >
+          <span className="w-11 h-11 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-amber-100 flex items-center justify-center text-xl sm:text-2xl">🏠</span>
+          <span className="flex-1 min-w-0">
+            <span className="block text-[10px] sm:text-xs font-black text-amber-700 tracking-wider">신축 입주 고객님께</span>
+            <span className="block text-sm sm:text-lg font-black text-[#0A1D37] leading-snug">
+              피톤치드 도포는 링크클린이,<br className="sm:hidden" /> 베이크아웃은 꼭 해주세요!
+            </span>
+            <span className="block text-[11px] sm:text-sm text-slate-500 leading-snug">새집 냄새 줄이는 방법 · 순서 · 주의사항</span>
+          </span>
+          <span className="shrink-0 px-3 py-2 rounded-xl bg-amber-400 text-[#0A1D37] text-xs sm:text-sm font-black">방법 보기 →</span>
+        </button>
+      </section>
+
+      {/* =========================================================================
+          SECTION 06.5 — 전문가 청소 팁 & 프로모션 통합 게시판 (정보성/홍보성)
+      ========================================================================= */}
+      <CleaningTipsBoard />
+
+      {/* =========================================================================
+          맨 아래 — 홍보송 · 현장 사운드 (대표님 12/23: 청소 정보 흐름 뒤로)
+      ========================================================================= */}
+      {/* 링크클린 홍보송 플레이어 */}
+      <PromoSongPlayer />
+
+
+
+      {/* =========================================================================
+          MIDWAY INTERACTIVE SOUNDBOARD — 청소 마스터 ASMR 리얼 사운드박스 & 선물 이벤트
+      ========================================================================= */}
+      <CleaningSoundboard />
 
       {/* Son-eop-neun-nal Monthly Calendar Modal */}
       <SonEopNeunNalModal

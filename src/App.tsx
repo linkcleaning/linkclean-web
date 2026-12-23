@@ -22,7 +22,6 @@ import { BakeoutView } from './views/BakeoutView';
 import { ChecklistView } from './views/ChecklistView';
 import { RefundView } from './views/RefundView';
 import { QnaView } from './views/QnaView';
-import { MascotScrollTrigger } from './components/MascotScrollTrigger';
 import { RenewalNoticeModal } from './components/RenewalNoticeModal';
 
 const AppContent: React.FC = () => {
@@ -64,8 +63,7 @@ const AppContent: React.FC = () => {
       {/* Footer */}
       <Footer />
 
-      {/* Mascot Scroll Trigger (Pops up when user scrolls down, links to EventView) */}
-      {currentView !== 'reservation' && currentView !== 'event' && <MascotScrollTrigger />}
+      {/* 마스코트 '깜짝 선물' 팝업은 본문을 가려 뺌 (대표님 12/23 리뉴얼) */}
 
       {/* Floating Quick Action Menu (Phone, KakaoTalk, Instagram, Blog with hover tooltips) */}
       {currentView !== 'reservation' && <FloatingQuickMenu />}
