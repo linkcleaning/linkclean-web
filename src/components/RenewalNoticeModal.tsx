@@ -32,6 +32,13 @@ const EVENTS = [
   },
 ];
 
+/** 새해 인사 그림 — 이 날짜(한국 시간)까지만 창 맨 위에 보입니다 (대표님 12/31) */
+const NEWYEAR_UNTIL = '2027-01-10';
+const isNewYear = () => {
+  const kst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  return kst <= NEWYEAR_UNTIL;
+};
+
 export const RenewalNoticeModal: React.FC<RenewalNoticeModalProps> = ({ isOpen, onClose }) => {
   const { setCurrentView } = useApp();
   const [dontShowToday, setDontShowToday] = useState(false);
@@ -74,13 +81,22 @@ export const RenewalNoticeModal: React.FC<RenewalNoticeModalProps> = ({ isOpen, 
       {/* 휴대폰·PC 모두 화면 가운데 작은 창 */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-[340px] sm:max-w-[380px] bg-white rounded-3xl shadow-2xl animate-in zoom-in-95 duration-200"
+        className={`relative w-full ${isNewYear() ? 'max-w-[360px] sm:max-w-[440px]' : 'max-w-[340px] sm:max-w-[380px]'} bg-white rounded-3xl shadow-2xl animate-in zoom-in-95 duration-200 overflow-hidden`}
       >
+        {isNewYear() && (
+          <img
+            src="/newyear-2027.webp"
+            width={1280}
+            height={720}
+            alt="2027 새해 복 많이 받으세요 — 올해도 제주에서 가장 깨끗하고 편안한 공간을 약속드립니다. 링크클린 064-763-4545"
+            className="block w-full h-auto"
+          />
+        )}
         <button
           type="button"
           onClick={handleDismiss}
           aria-label="닫기"
-          className="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center cursor-pointer"
+          className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white/90 shadow hover:bg-slate-200 text-slate-500 flex items-center justify-center cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
