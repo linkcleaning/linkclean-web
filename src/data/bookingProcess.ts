@@ -8,7 +8,14 @@
  */
 
 export const TEAMS_PER_DAY = 2;
-export const BUSY_UNTIL = '2027-01-31';
+export const BUSY_UNTIL = '2027-02-28';
+
+/** 1~2월 거의 마감 + 전화 예약 기간 (대표님 1/1: "1월부터 2월은 거의 채우고 1회 정도만 예약 가능하게, 전화로 할 수 있게")
+ *  이 기간은 날짜마다 '마감' 또는 '1팀 남음'만 보이고, 남은 자리는 전화로 바로 잡는다. */
+export const PHONE_BOOKING_FROM = '2027-01-01';
+export const PHONE_BOOKING_UNTIL = '2027-02-28';
+export const PHONE_NUMBER = '064-763-4545';
+export const isPhoneBookingDate = (d: string) => d >= PHONE_BOOKING_FROM && d <= PHONE_BOOKING_UNTIL;
 
 /** 실제로 예약이 꽉 찬 날 (무조건 '마감' 표시). 날짜만 추가/삭제하면 됩니다. */
 export const FULL_DATES: string[] = ['2026-10-20', '2026-10-21', '2026-10-23', '2026-10-26', '2026-11-15',
@@ -80,6 +87,11 @@ export const getScheduledTeams = (dateString: string, isSonEopNeunNal = false): 
   if (FULL_DATES.includes(dateString)) return TEAMS_PER_DAY;
   if (dateString > BUSY_UNTIL) return 0;
   const r = seeded(`linkclean-team-${dateString}`);
+  if (isPhoneBookingDate(dateString)) {
+    const dow0 = new Date(dateString + 'T00:00:00').getDay();
+    const fullP1 = isSonEopNeunNal ? 0.9 : dow0 === 0 || dow0 === 6 ? 0.85 : 0.75;
+    return r < fullP1 ? 2 : 1; // 거의 마감, 열려 있어도 1팀만
+  }
   const dow = new Date(dateString + 'T00:00:00').getDay();
   const weekend = dow === 0 || dow === 6;
   // 주말·손없는날은 더 빨리 참

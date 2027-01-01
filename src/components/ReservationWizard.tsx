@@ -1,5 +1,5 @@
 import { BookingProcessNotice } from './BookingProcessNotice';
-import { TEAMS_PER_DAY, getScheduledTeams, BOOKING_FLOW_TEXT } from '../data/bookingProcess';
+import { TEAMS_PER_DAY, getScheduledTeams, BOOKING_FLOW_TEXT, PHONE_BOOKING_UNTIL, PHONE_NUMBER } from '../data/bookingProcess';
 import { RefundPolicyList } from './RefundPolicyList';
 import { REFUND_POLICY_SUMMARY } from '../data/refundPolicy';
 import React, { useState, useMemo } from 'react';
@@ -503,6 +503,15 @@ export const ReservationWizard: React.FC = () => {
               </p>
             </div>
 
+            {new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10) <= PHONE_BOOKING_UNTIL && (
+              <a href={`tel:${PHONE_NUMBER}`} className="flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 [word-break:keep-all]">
+                <span className="text-xl" aria-hidden="true">📞</span>
+                <span className="flex-1 text-[13px] sm:text-sm text-slate-700 leading-snug">
+                  <b className="text-[#0A1D37]">1~2월은 일정이 거의 찼어요.</b> 남은 날은 하루 1팀뿐이라, 전화로 바로 날짜를 잡아 드려요.
+                </span>
+                <span className="shrink-0 rounded-xl bg-[#0A1D37] text-white text-xs font-black px-3 py-2 whitespace-nowrap">{PHONE_NUMBER}</span>
+              </a>
+            )}
             {/* Calendar Controls */}
             <div className="bg-slate-50/70 border border-slate-100 rounded-3xl p-4 sm:p-6">
               <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-200/70">

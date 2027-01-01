@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { Calendar, PhoneCall, MessageCircle } from 'lucide-react';
 import { useApp } from '../context/AppContext';
-import { TEAMS_PER_DAY, getScheduledTeams, BOOKING_FLOW_TEXT } from '../data/bookingProcess';
+import { TEAMS_PER_DAY, getScheduledTeams, isPhoneBookingDate, PHONE_NUMBER, BOOKING_FLOW_TEXT } from '../data/bookingProcess';
 import { checkSonEopNeunNal } from '../utils/lunarCalendar';
 
 /**
@@ -30,8 +30,13 @@ export const FinalBookingCta: React.FC<{ onReserve: () => void }> = ({ onReserve
   }, [reservations, timeSlotConfigs]);
 
   const openCount = days.filter((x) => x.left > 0).length;
+  const phoneMode = days.some((x) => isPhoneBookingDate(x.date));
 
   const pick = (date: string) => {
+    if (isPhoneBookingDate(date)) {
+      window.location.href = `tel:${PHONE_NUMBER}`; // 1~2월 남은 자리는 전화로 바로
+      return;
+    }
     try {
       sessionStorage.setItem('linkclean_preselected_date', date);
     } catch {
@@ -52,12 +57,15 @@ export const FinalBookingCta: React.FC<{ onReserve: () => void }> = ({ onReserve
               하루 2팀만 · 청소 경력 12년 링크클린
             </span>
             <h2 className="text-xl sm:text-3xl font-black tracking-tight leading-snug">
-              원하는 청소 날짜,
-              <br className="hidden lg:block" /> 아직 남아 있어요.
+              {phoneMode ? (<>1~2월은 거의 마감이에요.<br className="hidden lg:block" /> 남은 자리는 전화로 잡아 드려요.</>) : (<>원하는 청소 날짜,<br className="hidden lg:block" /> 아직 남아 있어요.</>)}
             </h2>
             <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
-              하루 2팀만 받아요. 앞으로 2주 중 <b className="text-white">{openCount}일</b> 남아 있고, 날짜를 누르면 그 날로 무료 견적 문의가 돼요.
-              <span className="block text-[11px] text-slate-400 mt-1">아직 예약이 아니에요. 전화 상담 후 금액이 맞을 때 계약금으로 날짜가 확정돼요.</span>
+              {phoneMode ? (
+                <>앞으로 2주 중 <b className="text-white">{openCount}일</b>만 1팀 자리가 남아 있어요. 날짜를 누르면 바로 전화({PHONE_NUMBER})로 연결돼요.</>
+              ) : (
+                <>하루 2팀만 받아요. 앞으로 2주 중 <b className="text-white">{openCount}일</b> 남아 있고, 날짜를 누르면 그 날로 무료 견적 문의가 돼요.</>
+              )}
+              {!phoneMode && <span className="block text-[11px] text-slate-400 mt-1">아직 예약이 아니에요. 전화 상담 후 금액이 맞을 때 계약금으로 날짜가 확정돼요.</span>}
             </p>
             <div className="grid grid-cols-3 gap-1.5 sm:gap-2 pt-1">
               <button

@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { ServiceType, PropertyType, Reservation } from '../types';
 import { checkSonEopNeunNal } from '../utils/lunarCalendar';
-import { TEAMS_PER_DAY, getScheduledTeams } from '../data/bookingProcess';
+import { TEAMS_PER_DAY, getScheduledTeams, PHONE_BOOKING_UNTIL, PHONE_NUMBER } from '../data/bookingProcess';
 import { CheckCircle2, ChevronLeft, ChevronRight, Home, Phone, Check, AlertCircle } from 'lucide-react';
 
 /**
@@ -317,6 +317,15 @@ export const ConsultWizard: React.FC = () => {
           <div>
             <h2 className="text-xl font-extrabold text-[#0A1D37]">언제쯤 청소를 원하세요?</h2>
             <p className="text-sm text-slate-500 mt-1 mb-4">대략이면 돼요. 날짜는 상담 뒤에 확정돼요.</p>
+            {new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10) <= PHONE_BOOKING_UNTIL && (
+              <a href={`tel:${PHONE_NUMBER}`} className="mb-4 flex items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 [word-break:keep-all]">
+                <span className="text-xl" aria-hidden="true">📞</span>
+                <span className="flex-1 text-[13px] sm:text-sm text-slate-700 leading-snug">
+                  <b className="text-[#0A1D37]">1~2월은 일정이 거의 찼어요.</b> 남은 날은 하루 1팀뿐이라, 전화로 바로 날짜를 잡아 드려요.
+                </span>
+                <span className="shrink-0 rounded-xl bg-[#0A1D37] text-white text-xs font-black px-3 py-2 whitespace-nowrap">{PHONE_NUMBER}</span>
+              </a>
+            )}
 
             <div className="rounded-3xl bg-slate-50/70 border border-slate-100 p-3 sm:p-5">
               <div className="flex items-center justify-between mb-3">
